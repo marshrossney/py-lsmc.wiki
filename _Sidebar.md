@@ -1,8 +1,8 @@
 ## Initial setup
 
 ## Free energies
-* [Building weights][bweights]
-* cat
+* [Building the weights](https://github.com/marshrossney/py-lsmc/wiki/Building-weights)
+* [Free energy calculation]
 
 
 ## Efficiency
@@ -10,4 +10,3 @@
 ## Batch processing
 
 
-[bweights]: https://github.com/marshrossney/py-lsmc/wiki/Building-weights
