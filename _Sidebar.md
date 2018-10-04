@@ -8,6 +8,7 @@
 
 
 ## Efficiency
+* [Measuring simulation dynamics](https://github.com/marshrossney/py-lsmc/wiki/Measuring-simulation-dynamics)
 
 ## Batch processing
 
