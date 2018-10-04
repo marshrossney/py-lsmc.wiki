@@ -6,10 +6,11 @@
 * [Building the weights](https://github.com/marshrossney/py-lsmc/wiki/Building-the-weights)
 * [Calculating free energy differences](https://github.com/marshrossney/py-lsmc/wiki/Calculating-free-energy-differences)
 
-
 ## Efficiency
-* [Measuring simulation dynamics](https://github.com/marshrossney/py-lsmc/wiki/Measuring-simulation-dynamics)
+* [Simulation dynamics](https://github.com/marshrossney/py-lsmc/wiki/Simulation-dynamics)
+* [Making comparisons](https://github.com/marshrossney/py-lsmc/wiki/Making-comparisons)
 
-## Batch processing
+## More
+* [Batch processing](https://github.com/marshrossney/py-lsmc/wiki/Batch-processing)
 
 
