@@ -1,10 +1,10 @@
 ## Initial setup
-* [Lattices](https://github.com/marshrossney/py-lsmc/wiki/Setting-up-the-lattices)
+* [Setting up the lattices](https://github.com/marshrossney/py-lsmc/wiki/Setting-up-the-lattices)
 * [Domain](https://github.com/marshrossney/py-lsmc/wiki/Domain)
 
-## Free energies
+## Free energy difference calculations
 * [Building the weights](https://github.com/marshrossney/py-lsmc/wiki/Building-weights)
-* [Free energy calculation](https://github.com/marshrossney/py-lsmc/wiki/Free-energy-calculation)
+* [Using the multicanonical algorithm](https://github.com/marshrossney/py-lsmc/wiki/The-multicanonical-algorithm)
 
 
 ## Efficiency
