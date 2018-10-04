@@ -1,7 +1,7 @@
 ### Initial setup
 
 ### Free energy calculations
-[Building weights][bweights]
+* [Building weights][bweights]
 
 ### Efficiency comparisons
 
