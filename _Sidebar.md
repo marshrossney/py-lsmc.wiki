@@ -1,13 +1,14 @@
-### Initial setup
+## Initial setup
 ---
 
-### Free energy calculations
----
+## Free energy calculations
+***
 * [Building weights][bweights]
 * cat
 
-### Efficiency comparisons
----
+#
+# Efficiency comparisons
+___
 
 ### Batch processing
 ---
