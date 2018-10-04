@@ -1,5 +1,5 @@
 ## Initial setup
-* [Lattices](https://github.com/marshrossney/py-lsmc/wiki/Lattices)
+* [Lattices](https://github.com/marshrossney/py-lsmc/wiki/Setting-up-the-lattices)
 * [Domain](https://github.com/marshrossney/py-lsmc/wiki/Domain)
 
 ## Free energies
