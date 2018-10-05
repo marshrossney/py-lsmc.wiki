@@ -38,7 +38,19 @@ Information will be printed after each iteration of `sweeps_dF` is complete.
 
 ## Plotting the results
 
+The resulting joint probability distribution, from which the free energy difference is calculated, will be either an 'unfolded' histogram (multicanonical) or an eigenvector (transition matrix).
+Plot the probability distributions with
+```
+python plot_binned.py h pdist_file
+```
+where `pdist_file` is the file name.
+
+Plot the series of free energy difference evaluations with
+```
+python convergence_dF.py plot
+```
 
 ## Restarting from previous data
 
-
+This is extremely simple since the Python code is designed to be executed within a bash loop, with all input and output files sorting themselves out automatically.
+So simply executing `run_parallel` will restart the simulation using the outputs of the previous simulation as inputs (ignoring any input weights, histogram or Cmat files specified in `params.py`).
