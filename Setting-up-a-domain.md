@@ -29,6 +29,8 @@ Note that:
 * suggest boundaries script
 * bins per subdom, note edge effect, TM width, discrete weights minimum width
 
+***
+
 Finally, run
 ```
 python check_params.py
