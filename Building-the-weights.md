@@ -10,16 +10,33 @@ Note that:
 * It's unlikely that you'll want to change the other parameters under the 'Wang-Landau parameters' heading.
 * For step 2, I tend to go for 1.0000001 if the weights are to be used by a fixed-weights simulation, but you can get away with less-converged weights (maybe 1.0001) with the transition matrix method.
 
-## Weighting strategy
+## Choosing a weighting strategy
 
-At this point we need to decide whether our weighting function is going to be discrete or continuous.
+At this point you'll need to decide whether the weighting function is going to be discrete or continuous.
 That is, should the simulation use the same weight for all samples in a given bin, or should it interpolate between the weights of adjacent bins to pick out a specific weight for each sample.
 
-As this paper shows, a interpolating the weights between bins leads to improved mobility and hence better sampling efficiency.
+As a paper which I haven't published yet shows, interpolating the weights between bins leads to improved mobility and hence better sampling efficiency.
 However, the transition matrix algorithm is incompatible with this strategy, so if the weights are intended for starting off a TM simulation, set `use_interpolated_weights = False`.
 
-## Parallelisation
+Note that:
+* As previously mentioned, when using discrete weights, sufficiently thin bins are required over the middle subdomain (containing mu = 0), or the simulation fails to overcome the large energy gradients.
 
-For Wang-Landau simulations utilising multiple processors, there needs to be a one-to-one mapping of processors to subdomains.
+## Utilising multiple processors
+
+Wang-Landau simulations in *py-lsmc* require a one-to-one mapping of processors to subdomains.
 This is because the parallelisation scheme doesn't include communication between processors, which would be required if more than one simulation was involved in building the same set of weights.
-Set the value of `Np` equal to `Ns` (though don't write `Ns = Np` since this confuses the run script), and set `TRAP = True`.
+Set the value of `Np` equal to `Ns` (though don't write `Ns = Np` since this confuses the run script), and make sure `TRAP = True`.
+
+## Running the simulation
+
+All that is left to do is to execute
+```
+./run_parallel.sh
+```
+Unfortunately, information will only start appearing in the terminal window after simulations have converged down to the lowest `F` value.
+However, if `save_all_F` was set to `True`, the names of the output files will give an indication of the progress of the simulations.
+
+## Plotting the results
+
+## Restarting from previous data
+
