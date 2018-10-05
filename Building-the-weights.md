@@ -1,4 +1,4 @@
-Before
+Make sure you've completed the [initial setup](https://github.com/marshrossney/py-lsmc/wiki/Setting-up-the-lattices) steps before you move onto running a weights-building simulation.
 
 Key parameters are listed in `params.py` under the heading *Wang-Landau parameters*.
 
