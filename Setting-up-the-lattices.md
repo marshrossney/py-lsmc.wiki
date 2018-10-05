@@ -28,4 +28,6 @@ To increase the amount of overlap (number of configurations where the two lattic
 1. Making sure `adjust` and `E_ideal` aren't blank, run `python check_params.py`.
 2. If a message appears telling you to set `E_ideal` or `adjust`, copy and paste the value provided into `params.py`, then run the checking script again.
 
+***
+
 You should now be ready to move onto [setting up a domain](https://github.com/marshrossney/py-lsmc/wiki/Setting-up-a-domain).
