@@ -13,7 +13,7 @@ Currently the Gaussian Core Model is the only supported interaction potential.
 
 Finally, run 
 ```
-python check_params.py
+python check_params.py lattice
 ```
 to check that the choices of parameters are compatible.
 
@@ -25,7 +25,8 @@ Note that:
 
 To increase the amount of overlap (number of configurations where the two lattices have comparable energies), throughout the simulations we are going to shift the energy of *beta* by the difference between 'lattice energies' - i.e...
 
-1. Making sure `adjust` and `E_ideal` aren't blank, run `python check_params.py`.
+1. Making sure `adjust` and `E_ideal` aren't blank, run 
+`python check_params.py calibrate`.
 2. If a message appears telling you to set `E_ideal` or `adjust`, copy and paste the value provided into `params.py`, then run the checking script again.
 
 ***
