@@ -38,5 +38,39 @@ However, if `save_all_F` was set to `True`, the names of the output files will g
 
 ## Plotting the results
 
+To plot the weights for the whole domain, simply run
+```
+python plot_binned.py w weights_file
+```
+where `weights_file` is the appropriate file name.
+To plot a single subdomain, the subdomain index must be provided as a third argument.
+For example:
+```
+python plot_binned.py w weights_WL_s1.out 1
+```
+would plot the data in `weights_WL_s1.out` on an axis corresponding to subdomain 1.
+
+Plotting a histogram is done in a similar manner, with the only difference being the replacement of the first argument `w` with `h`.
+
+## Manually joining data from different subdomains
+
+To join data from different subdomains, we need to run
+```
+python join_subdoms.py w weights_file_stem
+```
+where `weights_file_stem` is everything preceding `_sX.out` in the file names (where `X` is the subdomain index).
+For example, to join the data from three subdomains with file names `weights_in_prog_s1.out`, `weights_in_prog_s2.out` and `weights_in_prog_s3.out`, we'd run
+```
+python join_subdoms.py w weights_in_prog
+``` 
+
 ## Restarting from previous data
 
+All this requires is that `params_weights_file` gives the name(s)\* of the weights file(s) from which to restart, and that `F_init` is set to the square root of the final `F` that the previous simulation converged to.
+
+\* Where there are multiple subdomains, this string should omit the `'_sX'` in the weights file names.
+For example, if there were three subdomains and corresponding weights files `weights_WL_s1.out`, `weights_WL_s2.out` and `weights_WL_s3.out`, we would set `params_weights_file = 'weights_WL.out'`.
+
+***
+
+Finally we can start running simulations to calculate the [free energy difference](https://github.com/marshrossney/py-lsmc/wiki/Calculating-free-energy-differences) between the lattices.
