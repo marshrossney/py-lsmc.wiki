@@ -31,9 +31,9 @@ Note that:
 
 ***
 
-Finally, run
+Run
 ```
-python check_params.py
+python check_params.py domain
 ```
 to check that the domain setup has been successful.
 
