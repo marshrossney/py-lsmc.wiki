@@ -1,5 +1,3 @@
-## Building weights
-
 Before
 
 Key parameters are listed in `params.py` under the heading *Wang-Landau parameters*.
