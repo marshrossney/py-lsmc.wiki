@@ -1,17 +1,38 @@
-### Setting up the domain
+This is the **second step** towards setting up a simulation.
+Make sure you've correctly [set up the lattices](https://github.com/marshrossney/py-lsmc/wiki/Setting-up-the-lattices) before moving onto this step.
 
-Once we've set up the two lattices and specified a temperature, we can turn our attention to the domain.
+## Finding the domain limits
 
-#### Finding the domain limits
+To find appropriate domain limits, we're going to run a non-switching Boltzmann-weighted simulation in the potential well of each lattice.
+The limits **will depend on the simulation temperature and step size**, the latter of which should ideally be tuned so that 50% of moves are accepted.
 
-Copy `params.py` to the directory `find_domain/`, then `make`
+* May need to make etc
 
-#### Setting up subdomains
+1. Choose a temperature `B` for the simulation.
+2. Make a guess at a step size `dr_max` which will result in 50% of moves being accepted.
+3. Set `sweeps_dF` to something reasonably small (e.g. 10,000).
+4. Run `./run.sh` and note the percentage of accepted moves. Repeat steps 2-4 until 50% of moves are accepted.
+5. Increase `sweeps_dF` to something which results in a smooth histogram with well-sampled wings (e.g. 100,000).
+6. Run `./run.sh` and note the resulting limits.
 
-Choose Ns and Np
+## Setting up subdomains
 
-suggest boundaries script
+1. Specify the number of subdomains `Ns` to split the domain into.
+2. Set `boundaries` to be a tuple of size `Ns`+1, specifying the desired subdomain boundaries in ascending order, with the first and last elements of the tuple corresponding to the limits found previously.
+3. Set `bins` to be a tuple of size `Ns`, specifying the number of bins for each subdomain.
+4. Set `TRAP = True`\*, so that each simulation is trapped in a single subdomain.
 
-bins per subdom, note edge effect, TM width, discrete weights minimum width
+\* `TRAP = True` is required for Wang-Landau simulations.
+These instructions assume that you've not yet built a set of weights for this set of parameters.
 
-TRAP = True -> need overlap
+Note that:
+* suggest boundaries script
+* bins per subdom, note edge effect, TM width, discrete weights minimum width
+
+Finally, run
+```
+python check_params.py
+```
+to check that the domain setup has been successful.
+
+You should now be ready to move onto [building a set of weights](https://github.com/marshrossney/py-lsmc/wiki/Building-the-weights).
