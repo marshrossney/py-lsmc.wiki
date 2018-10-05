@@ -26,8 +26,11 @@ The limits **will depend on the simulation temperature and step size**, the latt
 These instructions assume that you've not yet built a set of weights for this set of parameters.
 
 Note that:
+* Generally, fewer, thicker bins take less time to converge, but that
+* When using discrete weights (see [next section](https://github.com/marshrossney/py-lsmc/wiki/Building-the-weights/_edit)), sufficiently thin bins are required over the middle subdomain (containing mu = 0), or the simulation fails to overcome the large energy gradients.
 * suggest boundaries script
-* bins per subdom, note edge effect, TM width, discrete weights minimum width
+* bins per subdom, note edge effect, TM width
+
 
 ***
 
