@@ -28,9 +28,9 @@ These instructions assume that you've not yet built a set of weights for this se
 Note that:
 * Generally, fewer, thicker bins take less time to converge, but that
 * When using discrete weights (see [next section](https://github.com/marshrossney/py-lsmc/wiki/Building-the-weights/_edit)), sufficiently thin bins are required over the middle subdomain (containing mu = 0), or the simulation fails to overcome the large energy gradients.
-* suggest boundaries script
-* bins per subdom, note edge effect, TM width
-
+* There is a script in `assorted_extras/` which suggests a suitable set of boundaries, which can be copied and pasted into `params.py`.
+* The [size of attempted moves out of the subdomain](https://github.com/marshrossney/py-lsmc/wiki/Simulation-dynamics) should be less than the bin width for the reflective boundary condition to be valid. 
+* The transition matrix algorithm sets a lower limit on bin width - they need to be much thicker than the [average step size](https://github.com/marshrossney/py-lsmc/wiki/Simulation-dynamics). This is because, *within* each bin, microstates need to be sampled with canonical probabilities.
 
 ***
 
