@@ -49,7 +49,7 @@ Note that:
 
 ## Equalising the lattice energies
 
-To increase the amount of overlap (number of configurations where the two lattices have comparable energies), throughout the simulations we are going to shift the energy of *beta* by the difference between 'lattice energies' - i.e...
+To increase the amount of overlap (number of configurations where the two lattices have comparable energies), throughout the simulations we are going to shift the energy of *beta* such that, when every atom is exactly on its lattice site, both lattices have the same energy.
 
 1. Making sure `adjust` and `E_ideal` aren't blank, run 
 `python check_params.py calibrate`.
