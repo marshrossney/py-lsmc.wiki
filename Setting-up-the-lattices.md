@@ -18,7 +18,7 @@ First, we need to use SWIG to build a Python module which acts as an interface t
 In the `Makefile`, you may need to change the Fortran (`F90`) and C (`CC`) compilers if you're not using gfortran and gcc.
 You probably do need to change the two paths which are the third and fourth entries on `CFLAGS`; these must point to the location of your `Python.h` and `arrayobject.h` header files, respectively. 
 
-When these are set correctly, execute
+When these are set correctly, run
 ```
 make clean
 make
@@ -33,9 +33,8 @@ Now, whenever a Python script imports `params.py`, this path will be added to th
 ## Setting up the lattices
 
 Now return to `\code` and open `params.py`.
-1. Decide on a lattice type ('fcc', 'bcc') for or the two lattices by setting `alpha_type` and `beta_type`.
+1. Decide on a lattice type ('fcc', 'bcc' or 'hcp') for or the two lattices by setting `alpha_type` and `beta_type`.
 2. The lattice vectors `alpha_vec` and `beta_vec` must be set so that both lattices contain exactly `Natoms` atoms.
-3. The lattice constants `alpha_a` and `beta_a` must be set so that both lattices have exactly `density` of atoms.
 
 Finally, run 
 ```
