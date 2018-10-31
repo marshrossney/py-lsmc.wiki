@@ -9,12 +9,12 @@ To do this calculation for a set of (joined) weights in the file `weights_file`,
 ```
 python calc_dF.py weights_file
 ```
-
 There is also a script in `code/convergence_wl/` which will do this for all Wang-Landau `F` values.
 This is a nice alternative way of visualising the Wang-Landau convergence.
 
 If the transition matrix algorithm was used, it would have performed this calculation after each iteration, saving the results to `deltaF_TM.out`.
-These results can be plotted by running
+
+Results can be plotted by running
 ```
 python convergence_dF.py plot window deltaF_file
 ```
