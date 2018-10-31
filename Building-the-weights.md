@@ -2,28 +2,39 @@ Make sure you've completed the [initial setup](https://github.com/marshrossney/p
 
 *py-lsmc* includes two algorithms for building weights: the Wang-Landau algorithm and the Transition Matrix algorithm.
 Both have their merits and drawbacks, which are discussed in this paper I've still not published.
+The upshot is, although the Transition Matrix can be faster, it's implementation requires more care, whereas the Wang-Landau method is fairly robust and as such is recommended to begin with.
 
 ## Setting up a Wang-Landau simulation
 
 1. Set `algorithm = 'wang_landau'`.
-2. Make sure `TRAP = True` so that each simulation operates in a single subdomain.
+2. Make sure `TRAP = True` so that each simulation operates in a single subdomain (required).
 3. Choose `F_min` based on how well-converged you want the weights.
 4. Set `save_all_F = True`: this saves the weights after each iteration, which is useful for seeing how quickly they become smooth.
+5. Setting `use_interpolated_weights = True` is recommended, since it leads to improved mobility where there are large free energy gradients.
 
 Note that:
 * It's unlikely that you'll want to change the other parameters under the 'Wang-Landau parameters' heading.
 * For step 2, I tend to go for 1.0000001 if the weights are to be used by a fixed-weights simulation, but you can get away with less-converged weights (maybe 1.0001) with the transition matrix method.
 
-## Choosing a weighting strategy
+## Setting up a Transition Matrix simulation
 
-At this point you'll need to decide whether the weighting function is going to be discrete or continuous.
-That is, should the simulation use the same weight for all samples in a given bin, or should it interpolate between the weights of adjacent bins to pick out a specific weight for each sample.
+1. Set `algorithm = 'transition'`.
+2. Setting `TRAP = True` is recommended for large systems, though it is not required (unlike with Wang-Landau).
+3. Set `sweeps_refresh`. This should be small for the initial few iterations, but larger later on since updating the weights violates detailed balance.\*
+3. Choose the number of sweeps for each iteration by setting `sweeps_dF`. This is the frequency at which, if applicable, data from different processes will be combined. An estimate for the Free energy difference will also be recorded.
+4. Set `iterations` to the number of iterations (of `sweeps_dF` sweeps) to run for.\*\*
 
-As a paper which I haven't published yet shows, interpolating the weights between bins leads to improved mobility and hence better sampling efficiency.
-However, the transition matrix algorithm is incompatible with this strategy, so if the weights are intended for starting off a TM simulation, set `use_interpolated_weights = False`.
+\* This can be achieved by adding a few lines to `run.sh`; for example, by using `sed` to change `sweeps_dF` at a specific iteration.
 
-Note that:
-* As previously mentioned, when using discrete weights, sufficiently thin bins are required over the middle subdomains (close to mu = 0), or the simulation fails to overcome the steep Free energy gradient.
+\*\* Unfortunately, I have yet to develop a suitable 'stopping' criteria for transition matrix simulations.
+
+The Wang-Landau algorithm, particularly when used with interpolated weights, responds more quickly to free energy gradients in the initial stages of a simulation.
+Therefore it can be a good idea, particularly with larger systems where the Free energy barrier is steeper, to first run a short Wang-Landau simulation to quickly get a rough set of weights, which will help the transition matrix simulation to explore the whole domain more quickly.
+
+For this to work, we need to stop the simulation from updating its weights too early:
+* Set `iterations = 1`, `sweeps_dF` to some large number (e.g. 100,000), and `sweeps_refresh` to no less than `sweeps_dF`.
+
+Once this initial simulation has completed, we can reduce `sweeps_dF` and `sweeps_refresh`, and run for more iterations.
 
 ## Utilising multiple processors
 
