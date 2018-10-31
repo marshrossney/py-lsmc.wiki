@@ -1,25 +1,33 @@
 This step assumes you've already got a set of weights which were generated under the same conditions that will be used for the free energy difference calculation.
 If this isn't the case, please go away and [build some weights](https://github.com/marshrossney/py-lsmc/wiki/Building-the-weights).
 
+## Using the weights to estimate the Free energy difference
+
+Because the weights are simply the logarithm of the joint probability distribution, the weights we've just constructed provide a half-decent estimate of the Free energy difference.
+
+To do this calculation for a set of (joined) weights in the file `weights_file`, run
+```
+python calc_dF.py weights_file
+```
+
+There is also a script in `code/convergence_wl/` which will do this for all Wang-Landau `F` values.
+This is a nice alternative way of visualising the Wang-Landau convergence.
+
+If the transition matrix algorithm was used, it would have performed this calculation after each iteration, saving the results to `deltaF_TM.out`.
+These results can be plotted by running
+```
+python convergence_dF.py plot window deltaF_file
+```
+where `window` is the size of the window in which data is averaged, and `deltaF_file` contains the data.
+
+However, to get truly precise measurements we should run a simulation which uses a fixed set of weights to construct a histogram of visits to each bin.
+
 ## Setting up a multicanonical (fixed-weights) simulation
 
 1. Set `params_weights_file` to the name (again, omitting the `_sX`) of the file containing the weights.
 2. Set `algorithm = 'multicanonical'`.
 3. Choose the number of sweeps between successive free energy difference calculations by setting `sweeps_dF`.
 4. Set `iterations` to the number of iterations (of `sweeps_dF` sweeps) to run for, or set it to -1 to instruct the simulation to run until the standard deviation of the last `window` iterations is less than `stdev_converged`.
-
-## Setting up a transition matrix simulation
-
-1. Provide the input weights file as described above.
-2. Set `algorithm = 'transition'`.
-
-The transition matrix algorithm can produce an estimate for the multicanonical weights on the fly, using the eigenvector of the transition matrix.
-It updates this estimate every `sweeps_refresh` sweeps, and at the end of every iteration.
-Initially, however, the simulation needs plenty of time to sample each bin using the Wang-Landau weights, or its own estimate for the weights will be poor and mobility will suffer.
-
-3. Set `iterations = 1`, `sweeps_dF` to some large number (e.g. 100,000), and `sweeps_refresh` to no less than `sweeps_dF`.
-
-Once this initial simulation has completed, we can reduce `sweeps_dF` and `sweeps_refresh`, and run for more iterations.
 
 ## Utilising multiple processors
 
@@ -32,18 +40,18 @@ For global simulations, the `params_weights_file` should point to the full file 
 
 Simply execute
 ```
-./run_parallel.sh
+./run.sh
 ```
 Information will be printed after each iteration of `sweeps_dF` is complete.
 
 ## Plotting the results
 
-The resulting joint probability distribution, from which the free energy difference is calculated, will be either an 'unfolded' histogram (multicanonical) or an eigenvector (transition matrix).
-Plot the probability distributions with
+The resulting joint probability distribution, from which the free energy difference is calculated, will be an 'unfolded' histogram.
+Plot the probability distribution with
 ```
-python plot_binned.py h pdist_file
+python plot_binned.py h unfolded_hist_file
 ```
-where `pdist_file` is the file name.
+where `unfolded_hist_file` is the file name.
 
 Plot the series of free energy difference evaluations with
 ```
