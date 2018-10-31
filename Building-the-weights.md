@@ -41,12 +41,6 @@ For this to work, we need to stop the simulation from updating its weights too e
 
 Once this initial simulation has completed, we can reduce `sweeps_dF` and `sweeps_refresh`, and run for more iterations.
 
-## Utilising multiple processors
-
-Wang-Landau simulations in *py-lsmc* require a one-to-one mapping of processors to subdomains.
-This is because the parallelisation scheme doesn't include communication between processors, which would be required if more than one simulation was involved in building the same set of weights.
-Set the value of `Np` equal to `Ns` (though don't write `Ns = Np` since this confuses the run script), and make sure `TRAP = True`.
-
 ## Running the simulation
 
 All that is left to do is to execute
@@ -57,8 +51,10 @@ You may need to first make it into an executable script using
 ```
 chmod +x ./run.sh
 ```
-Unfortunately, information will only start appearing in the terminal window after simulations have converged down to the lowest `F` value.
+Unfortunately, for Wang-Landau simulations, information will only start appearing in the terminal window after simulations have converged down to the lowest `F` value.
 However, if `save_all_F` was set to `True`, the names of the output files will give an indication of the progress of the simulations.
+
+For transition matrix simulations, information will appear every iteration; that is, every`sweeps_dF` sweeps.
 
 ## Plotting the results
 
@@ -90,10 +86,16 @@ python join_subdoms.py w weights_in_prog
 
 ## Restarting from previous data
 
-All this requires is that `params_weights_file` gives the name(s)\* of the weights file(s) from which to restart, and that `F_init` is set to the square root of the final `F` that the previous simulation converged to.
+For Wang-Landau, all this requires is that `params_weights_file` gives the name(s)\* of the weights file(s) from which to restart, and that `F_init` is set to the square root of the final `F` that the previous simulation converged to.
 
 \* Where there are multiple subdomains, this string should omit the `'_sX'` in the weights file names.
 For example, if there were three subdomains and corresponding weights files `weights_WL_s1.out`, `weights_WL_s2.out` and `weights_WL_s3.out`, we would set `params_weights_file = 'weights_WL.out'`.
+
+For transition matrix, just hit `./run.sh` again.
+
+## Free energy estimates
+
+
 
 ***
 
