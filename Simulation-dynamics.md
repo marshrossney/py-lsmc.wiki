@@ -12,6 +12,6 @@ where `type` specifies which data to plot, and should be one of the following:
 * `diff`: diffusivity (via the 'cuts' method).
 * `ac`: move acceptance probabilities.
 * `step`: average step sizes.
-* `edge`: distribution of sizes of attempted moves out of the subdomain.
 * `mini`: a fine-grained transition matrix measuring local dynamics.
+* `rt`: the round trip time.
 
