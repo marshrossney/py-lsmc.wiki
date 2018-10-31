@@ -31,11 +31,11 @@ Set the value of `Np` equal to `Ns` (though don't write `Ns = Np` since this con
 
 All that is left to do is to execute
 ```
-./run_parallel.sh
+./run.sh
 ```
 You may need to first make it into an executable script using
 ```
-chmod +x ./run_parallel.sh
+chmod +x ./run.sh
 ```
 Unfortunately, information will only start appearing in the terminal window after simulations have converged down to the lowest `F` value.
 However, if `save_all_F` was set to `True`, the names of the output files will give an indication of the progress of the simulations.
