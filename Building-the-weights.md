@@ -21,6 +21,7 @@ Note that:
 2. Set `sweeps_refresh`. This should be small for the initial few iterations, but larger later on since updating the weights violates detailed balance.\*
 3. Choose the number of sweeps for each iteration by setting `sweeps_dF`. This is the frequency at which, if applicable, data from different processes will be combined. An estimate for the Free energy difference will also be recorded.
 4. Set `iterations` to the number of iterations (of `sweeps_dF` sweeps) to run for.\*\*
+5. Set `use_interpolated_weights = False` (required).
 
 \* This can be achieved by adding a few lines to `run.sh`; for example, by using `sed` to change `sweeps_dF` at a specific iteration.
 
@@ -30,7 +31,7 @@ The Wang-Landau algorithm, particularly when used with interpolated weights, res
 Therefore it can be a good idea, particularly with larger systems where the Free energy barrier is steeper, to first run a short Wang-Landau simulation to quickly get a rough set of weights, which will help the transition matrix simulation to explore the whole domain more quickly.
 
 For this to work, we need to stop the simulation from updating its weights too early:
-Set `iterations = 1`, `sweeps_dF` to some large number (e.g. 100,000), and `sweeps_refresh` to no less than `sweeps_dF`.
+6. Set `iterations = 1`, `sweeps_dF` to some large number (e.g. 100,000), and `sweeps_refresh` to no less than `sweeps_dF`.
 
 Once this initial simulation has completed, we can reduce `sweeps_dF` and `sweeps_refresh`, and run for more iterations.
 
@@ -43,11 +44,7 @@ This is because the parallelisation scheme doesn't include communication between
 6.Set the value of `Np` equal to `Ns` (though don't write `Ns = Np` since this confuses the run script).
 
 With transition matrix, there a choice of whether to restrict simulations to a single subdomain (`TRAP = True`), or to allow each simulation to access the entire domain (`TRAP = False`).
-Though the latter does away with overlap regions, it is generally accepted that, if applied sensibly, the former is the superior strategy.
-
-5. Setting `TRAP = True` is recommended for large systems.
-6. Choose the number of processors `Np` to use. This may be greater than `Ns`.
-
+Though the latter does away with overlap regions, it is generally accepted that, if applied sensibly, the former is the superior strategy, and is recommended for large systems in particular.
 
 ## Running the simulation
 
