@@ -1,10 +1,14 @@
 Make sure you've completed the [initial setup](https://github.com/marshrossney/py-lsmc/wiki/Setting-up-the-lattices) steps before you move onto running a weights-building simulation.
 
+*py-lsmc* includes two algorithms for building weights: the Wang-Landau algorithm and the Transition Matrix algorithm.
+Both have their merits and drawbacks, which are discussed in this paper I've still not published.
+
 ## Setting up a Wang-Landau simulation
 
 1. Set `algorithm = 'wang_landau'`.
-2. Choose `F_min` based on how well-converged you want the weights.
-3. Set `save_all_F = True`: this saves the weights after each iteration, which is useful for seeing how quickly they become smooth.
+2. Make sure `TRAP = True` so that each simulation operates in a single subdomain.
+3. Choose `F_min` based on how well-converged you want the weights.
+4. Set `save_all_F = True`: this saves the weights after each iteration, which is useful for seeing how quickly they become smooth.
 
 Note that:
 * It's unlikely that you'll want to change the other parameters under the 'Wang-Landau parameters' heading.
