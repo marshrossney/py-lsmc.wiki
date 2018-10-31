@@ -44,7 +44,7 @@ to check that the choices of parameters are compatible.
 
 Note that:
 * Which lattice types are sufficiently stable for a LSMC simulation depends on the interaction potential being used.
-* The example `params.py` files found in the `input_files/` folder are a good source of reference when it comes to selecting compatible parameters. 
+* The example `params.py` files found in the `input_files/` folder (to be added) are a good source of reference when it comes to selecting compatible parameters. 
 
 ## Equalising the lattice energies
 
