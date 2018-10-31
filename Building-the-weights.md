@@ -19,7 +19,7 @@ As a paper which I haven't published yet shows, interpolating the weights betwee
 However, the transition matrix algorithm is incompatible with this strategy, so if the weights are intended for starting off a TM simulation, set `use_interpolated_weights = False`.
 
 Note that:
-* As previously mentioned, when using discrete weights, sufficiently thin bins are required over the middle subdomain (containing mu = 0), or the simulation fails to overcome the large energy gradients.
+* As previously mentioned, when using discrete weights, sufficiently thin bins are required over the middle subdomains (close to mu = 0), or the simulation fails to overcome the steep Free energy gradient.
 
 ## Utilising multiple processors
 
