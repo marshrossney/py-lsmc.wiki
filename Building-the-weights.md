@@ -31,6 +31,7 @@ The Wang-Landau algorithm, particularly when used with interpolated weights, res
 Therefore it can be a good idea, particularly with larger systems where the Free energy barrier is steeper, to first run a short Wang-Landau simulation to quickly get a rough set of weights, which will help the transition matrix simulation to explore the whole domain more quickly.
 
 For this to work, we need to stop the simulation from updating its weights too early:
+
 6. Set `iterations = 1`, `sweeps_dF` to some large number (e.g. 100,000), and `sweeps_refresh` to no less than `sweeps_dF`.
 
 Once this initial simulation has completed, we can reduce `sweeps_dF` and `sweeps_refresh`, and run for more iterations.
@@ -41,7 +42,7 @@ Wang-Landau simulations in *py-lsmc* require a one-to-one mapping of processors 
 This is because the parallelisation scheme doesn't include communication between processors, which would be required if more than one simulation was involved in building the same set of weights.
 
 5. Make sure `TRAP = True` so that each simulation operates in a single subdomain (required).
-6.Set the value of `Np` equal to `Ns` (though don't write `Ns = Np` since this confuses the run script).
+6. Set the value of `Np` equal to `Ns` (though don't write `Ns = Np` since this confuses the run script).
 
 With transition matrix, there a choice of whether to restrict simulations to a single subdomain (`TRAP = True`), or to allow each simulation to access the entire domain (`TRAP = False`).
 Though the latter does away with overlap regions, it is generally accepted that, if applied sensibly, the former is the superior strategy, and is recommended for large systems in particular.
