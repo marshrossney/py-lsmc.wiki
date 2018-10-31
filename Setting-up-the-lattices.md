@@ -1,5 +1,5 @@
 This is the **first step** towards setting up a simulation.
-All of the parameters required for this step are found in `params.py` under the heading `Lattice parameters`.
+All of the parameters required for this step are found in `code/params.py` under the heading `Lattice parameters`.
 
 ## Interaction potential
 
@@ -32,7 +32,7 @@ Now, whenever a Python script imports `params.py`, this path will be added to th
 
 ## Setting up the lattices
 
-Now return to `\code` and open `params.py`.
+Now return to `code/` and open `params.py`.
 1. Decide on a lattice type ('fcc', 'bcc' or 'hcp') for or the two lattices by setting `alpha_type` and `beta_type`.
 2. The lattice vectors `alpha_vec` and `beta_vec` must be set so that both lattices contain exactly `Natoms` atoms.
 
@@ -43,7 +43,7 @@ python check_params.py lattice
 to check that the choices of parameters are compatible.
 
 Note that:
-* Available lattice types depend on the interaction potential being used.
+* Which lattice types are sufficiently stable for a LSMC simulation depends on the interaction potential being used.
 * The example `params.py` files found in the `input_files/` folder are a good source of reference when it comes to selecting compatible parameters. 
 
 ## Equalising the lattice energies
