@@ -8,9 +8,13 @@ The upshot is, although the Transition Matrix can be faster, it's implementation
 
 1. Set `algorithm = 'wang_landau'`.
 2. Make sure `TRAP = True` so that each simulation operates in a single subdomain (required).
-3. Choose `F_min` based on how well-converged you want the weights.
-4. Set `save_all_F = True`: this saves the weights after each iteration, which is useful for seeing how quickly they become smooth.
-5. Setting `use_interpolated_weights = True` is recommended, since it leads to improved mobility where there are large free energy gradients.
+3. Set the value of `Np` equal to `Ns` (though don't write `Ns = Np` since this confuses the run script).
+4. Choose `F_min` based on how well-converged you want the weights.\*
+5. Set `save_all_F = True`: this saves the weights after each iteration, which is useful for seeing how quickly they become smooth.
+6. Setting `use_interpolated_weights = True` is recommended, since it leads to improved mobility where there are large free energy gradients.
+
+\* Wang-Landau simulations in *py-lsmc* require a one-to-one mapping of processors to subdomains.
+This is because the parallelisation scheme doesn't include communication between processors, which would be required if more than one simulation was involved in building the same set of weights.
 
 Note that:
 * It's unlikely that you'll want to change the other parameters under the 'Wang-Landau parameters' heading.
@@ -20,9 +24,10 @@ Note that:
 
 1. Set `algorithm = 'transition'`.
 2. Setting `TRAP = True` is recommended for large systems, though it is not required (unlike with Wang-Landau).
-3. Set `sweeps_refresh`. This should be small for the initial few iterations, but larger later on since updating the weights violates detailed balance.\*
-3. Choose the number of sweeps for each iteration by setting `sweeps_dF`. This is the frequency at which, if applicable, data from different processes will be combined. An estimate for the Free energy difference will also be recorded.
-4. Set `iterations` to the number of iterations (of `sweeps_dF` sweeps) to run for.\*\*
+3. Choose the number of processors `Np` to use. This may be greater than `Ns` (again, unlike with Wang-Landau).
+4. Set `sweeps_refresh`. This should be small for the initial few iterations, but larger later on since updating the weights violates detailed balance.\*
+5. Choose the number of sweeps for each iteration by setting `sweeps_dF`. This is the frequency at which, if applicable, data from different processes will be combined. An estimate for the Free energy difference will also be recorded.
+6. Set `iterations` to the number of iterations (of `sweeps_dF` sweeps) to run for.\*\*
 
 \* This can be achieved by adding a few lines to `run.sh`; for example, by using `sed` to change `sweeps_dF` at a specific iteration.
 
