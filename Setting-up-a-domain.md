@@ -20,10 +20,6 @@ The limits **will depend on the simulation temperature and step size**, the latt
 1. Specify the number of subdomains `Ns` to split the domain into.
 2. Set `boundaries` to be a tuple of size `Ns + 1`, specifying the desired subdomain boundaries in ascending order, with the first and last elements of the tuple corresponding to the limits found previously.
 3. Set `bins` to be a tuple of size `Ns`, specifying the number of bins for each subdomain.
-4. Set `TRAP = True`\*, so that each simulation is trapped in a single subdomain.
-
-\* `TRAP = True` is required for Wang-Landau (weights-building) simulations.
-These instructions assume that you've not yet built a set of weights for this set of parameters.
 
 Note that:
 * Generally, fewer, thicker bins take less time to converge, but that
