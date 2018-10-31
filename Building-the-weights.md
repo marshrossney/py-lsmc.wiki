@@ -93,10 +93,6 @@ For example, if there were three subdomains and corresponding weights files `wei
 
 For transition matrix, just hit `./run.sh` again.
 
-## Free energy estimates
-
-
-
 ***
 
-Finally we can start running simulations to calculate the [free energy difference](https://github.com/marshrossney/py-lsmc/wiki/Calculating-free-energy-differences) between the lattices.
+Finally we can start thinking about calculating the [free energy difference](https://github.com/marshrossney/py-lsmc/wiki/Calculating-free-energy-differences) between the lattices.
